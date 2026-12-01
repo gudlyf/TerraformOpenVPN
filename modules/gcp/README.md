@@ -29,7 +29,7 @@ For a ready-to-run configuration, see [`GCP/`](../../GCP) in the repository root
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | terraform | >= 1.6 |
 | google | >= 8.0, < 9.0 |
 | local | >= 2.5, < 3.0 |
@@ -39,20 +39,20 @@ For a ready-to-run configuration, see [`GCP/`](../../GCP) in the repository root
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | google | >= 8.0, < 9.0 |
 | terraform | n/a |
 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | openvpn\_config | ../openvpn-config | n/a |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [google_compute_address.this](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_address) | resource |
 | [google_compute_firewall.ssh](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall) | resource |
 | [google_compute_firewall.vpn](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall) | resource |
@@ -65,7 +65,7 @@ For a ready-to-run configuration, see [`GCP/`](../../GCP) in the repository root
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | boot\_disk\_size | Boot disk size in GB. | `number` | `10` | no |
 | cert\_subject | Certificate subject fields (organization, organizational\_unit, country, province, locality). | ```object({ organization = optional(string, "TerraformOpenVPN") organizational_unit = optional(string) country = optional(string) province = optional(string) locality = optional(string) })``` | `{}` | no |
 | client\_config\_dir | Directory to write .ovpn files to. Null disables writing files. | `string` | `null` | no |
@@ -92,7 +92,7 @@ For a ready-to-run configuration, see [`GCP/`](../../GCP) in the repository root
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | ca\_cert\_pem | PEM-encoded CA certificate. |
 | client\_config\_files | Map of client name to local .ovpn file path. |
 | client\_configs | Map of client name to .ovpn profile content. |

@@ -85,7 +85,7 @@ jobs:
       - name: Run terraform-docs
         run: |
           for d in modules/openvpn-config modules/aws modules/azure modules/gcp; do
-            docker run --rm -u "$(id -u)" -v "$PWD:/w" -w /w quay.io/terraform-docs/terraform-docs:latest --config .terraform-docs.yml "$d"
+            docker run --rm -u "$(id -u)" -v "$PWD:/w" -w /w quay.io/terraform-docs/terraform-docs:0.25.1 --config .terraform-docs.yml "$d"
           done
       - name: Check for changes
         run: git diff --exit-code -- 'modules/*/README.md' || { echo "::error::Module READMEs are stale. Run terraform-docs (see CONTRIBUTING.md)."; exit 1; }

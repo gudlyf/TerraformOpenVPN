@@ -61,7 +61,7 @@ CI can't create cloud resources, so for changes to `modules/aws`, `modules/azure
 
 ## Module documentation
 
-The input and output tables in `modules/*/README.md` are generated. After changing variables or outputs, run:
+The input and output tables in `modules/*/README.md` are generated with terraform-docs 0.25.1 (the version CI pins; other versions may format tables differently). After changing variables or outputs, run:
 
 ```sh
 for d in modules/*; do terraform-docs "$d"; done

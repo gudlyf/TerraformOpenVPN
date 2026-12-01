@@ -45,7 +45,11 @@ for _ in $(seq 1 180); do
   fi
   sleep 1
 done
-docker logs tovpn-server 2>&1 | grep -q "Initialization Sequence Completed"
+if ! docker logs tovpn-server 2>&1 | grep -q "Initialization Sequence Completed"; then
+  docker logs tovpn-server
+  echo "timed out waiting for the server to start" >&2
+  exit 1
+fi
 
 echo "Connecting client alice ..."
 docker run --rm --name tovpn-client --network "$NET" \

@@ -29,7 +29,7 @@ For a ready-to-run configuration, see [`Azure/`](../../Azure) in the repository 
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | terraform | >= 1.6 |
 | azurerm | >= 5.0, < 6.0 |
 | local | >= 2.5, < 3.0 |
@@ -39,7 +39,7 @@ For a ready-to-run configuration, see [`Azure/`](../../Azure) in the repository 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | azurerm | >= 5.0, < 6.0 |
 | random | >= 3.6, < 4.0 |
 | tls | >= 4.0, < 5.0 |
@@ -47,13 +47,13 @@ For a ready-to-run configuration, see [`Azure/`](../../Azure) in the repository 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | openvpn\_config | ../openvpn-config | n/a |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_linux_virtual_machine.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine) | resource |
 | [azurerm_network_interface.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface) | resource |
 | [azurerm_network_interface_security_group_association.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface_security_group_association) | resource |
@@ -68,7 +68,7 @@ For a ready-to-run configuration, see [`Azure/`](../../Azure) in the repository 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | admin\_username | Admin user on the VM. | `string` | `"ubuntu"` | no |
 | cert\_subject | Certificate subject fields (organization, organizational\_unit, country, province, locality). | ```object({ organization = optional(string, "TerraformOpenVPN") organizational_unit = optional(string) country = optional(string) province = optional(string) locality = optional(string) })``` | `{}` | no |
 | client\_config\_dir | Directory to write .ovpn files to. Null disables writing files. | `string` | `null` | no |
@@ -95,7 +95,7 @@ For a ready-to-run configuration, see [`Azure/`](../../Azure) in the repository 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | ca\_cert\_pem | PEM-encoded CA certificate. |
 | client\_config\_files | Map of client name to local .ovpn file path. |
 | client\_configs | Map of client name to .ovpn profile content. |

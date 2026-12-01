@@ -26,7 +26,7 @@ The server allows only clients listed in `clients` (`ccd-exclusive`), so removin
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | terraform | >= 1.6 |
 | local | >= 2.5, < 3.0 |
 | random | >= 3.6, < 4.0 |
@@ -35,7 +35,7 @@ The server allows only clients listed in `clients` (`ccd-exclusive`), so removin
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | local | >= 2.5, < 3.0 |
 | random | >= 3.6, < 4.0 |
 | tls | >= 4.0, < 5.0 |
@@ -43,7 +43,7 @@ The server allows only clients listed in `clients` (`ccd-exclusive`), so removin
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [local_sensitive_file.client_config](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/sensitive_file) | resource |
 | [random_bytes.tls_crypt](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/bytes) | resource |
 | [tls_cert_request.client](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
@@ -58,7 +58,7 @@ The server allows only clients listed in `clients` (`ccd-exclusive`), so removin
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | server\_address | Public IP address or DNS name that clients connect to. Written into each client profile. | `string` | n/a | yes |
 | ca\_validity\_hours | Validity period of the CA certificate, in hours. Default is 10 years. | `number` | `87600` | no |
 | cert\_subject | Subject fields for the generated certificates (replaces the old cert\_details file). | ```object({ organization = optional(string, "TerraformOpenVPN") organizational_unit = optional(string) country = optional(string) province = optional(string) locality = optional(string) })``` | `{}` | no |
@@ -80,7 +80,7 @@ The server allows only clients listed in `clients` (`ccd-exclusive`), so removin
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | ca\_cert\_pem | PEM-encoded CA certificate. |
 | client\_config\_files | Map of client name to the local .ovpn file path (empty when client\_config\_dir is null). |
 | client\_configs | Map of client name to rendered .ovpn profile content. |

@@ -28,7 +28,7 @@ For a ready-to-run configuration, see [`AWS/`](../../AWS) in the repository root
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | terraform | >= 1.6 |
 | aws | >= 6.0, < 7.0 |
 | local | >= 2.5, < 3.0 |
@@ -38,19 +38,19 @@ For a ready-to-run configuration, see [`AWS/`](../../AWS) in the repository root
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | aws | >= 6.0, < 7.0 |
 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | openvpn\_config | ../openvpn-config | n/a |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_eip.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip) | resource |
 | [aws_instance.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance) | resource |
 | [aws_internet_gateway.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/internet_gateway) | resource |
@@ -72,7 +72,7 @@ For a ready-to-run configuration, see [`AWS/`](../../AWS) in the repository root
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | ami\_id | Override the AMI. Defaults to the latest Canonical Ubuntu 24.04 LTS image for the instance type's architecture. | `string` | `null` | no |
 | availability\_zone | Availability zone to launch in. Defaults to the first zone that offers instance\_type. | `string` | `null` | no |
 | cert\_subject | Certificate subject fields (organization, organizational\_unit, country, province, locality). | ```object({ organization = optional(string, "TerraformOpenVPN") organizational_unit = optional(string) country = optional(string) province = optional(string) locality = optional(string) })``` | `{}` | no |
@@ -97,7 +97,7 @@ For a ready-to-run configuration, see [`AWS/`](../../AWS) in the repository root
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | ca\_cert\_pem | PEM-encoded CA certificate. |
 | client\_config\_files | Map of client name to local .ovpn file path. |
 | client\_configs | Map of client name to .ovpn profile content. |
